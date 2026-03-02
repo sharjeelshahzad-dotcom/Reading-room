@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Reading Room</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body
+    id="pageBody"
+    class="bg-white text-black min-h-screen flex items-center justify-center transition-colors duration-300"
+  >
+    <div class="text-center space-y-6">
+      <h1 class="text-3xl font-bold">Digital Reading Room</h1>
+
+      <p class="max-w-md">
+        This is your peaceful reading space. Click the button to switch between
+        light and dark mode.
+      </p>
+
+      <button
+        id="toggleBtn"
+        class="px-6 py-3 bg-black text-white rounded-lg hover:opacity-80 transition"
+      >
+        Turn Off Lights
+      </button>
+    </div>
+
+    <script>
+      const body = document.getElementById("pageBody");
+      const button = document.getElementById("toggleBtn");
+
+      let isLightOn = true;
+
+      button.addEventListener("click", () => {
+        body.classList.toggle("bg-white");
+        body.classList.toggle("text-black");
+
+        body.classList.toggle("bg-slate-900");
+        body.classList.toggle("text-white");
+
+        isLightOn = !isLightOn;
+
+        if (isLightOn) {
+          button.textContent = "Turn Off Lights";
+          button.classList.remove("bg-white", "text-black");
+          button.classList.add("bg-black", "text-white");
+        } else {
+          button.textContent = "Turn On Lights";
+          button.classList.remove("bg-black", "text-white");
+          button.classList.add("bg-white", "text-black");
+        }
+      });
+    </script>
+  </body>
+</html>
